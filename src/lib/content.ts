@@ -23,8 +23,9 @@ export async function getWorkBySlug(slug: string): Promise<Work | null> {
   const work = works.find(work => work.slug === slug)
   return work ? { ...work, content: await body('works', work.slug) } : null
 }
+// Works keep the order they have in content/works.json, so the one listed first leads the section.
 export async function getAllWorks(): Promise<Work[]> {
-  return Promise.all([...works].sort((a, b) => b.date.localeCompare(a.date)).map(async work => ({ ...work, content: await body('works', work.slug) })))
+  return Promise.all(works.map(async work => ({ ...work, content: await body('works', work.slug) })))
 }
 export async function getLatestWorks(limit = 3): Promise<Work[]> {
   return (await getAllWorks()).slice(0, limit)

@@ -33,7 +33,8 @@ export function buildPacks({ posts, works, settings, art = {} }: { posts: Post[]
       foot: `alexbiba.com/blog`,
     }
   })
-  const built: CardData[] = newestFirst(works).map((work, i) => ({
+  // Works keep the order of content/works.json, the same order the site lists them in.
+  const built: CardData[] = works.map((work, i) => ({
     id: `works-${work.slug}`, pack: 'works', no: i + 1, name: work.title, tag: 'BUILT',
     meta: [work.url ? host(work.url) : 'alexbiba.com/works'], stat: { label: 'YEAR', value: work.date.slice(0, 4) },
     text: extractDescription(work.content, 150),
