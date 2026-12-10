@@ -17,7 +17,7 @@ No CMS account, token, or environment variables are required.
 
 The site is a fully static Next.js export (`output: 'export'` in `next.config.js`), so there's no server: Next.js features that need one (ISR, route handlers, middleware, the image optimizer) won't work here. A Cloudflare Worker with only static assets serves `out/`, configured in `wrangler.jsonc`, with `out/404.html` for unknown paths.
 
-Workers Builds is connected to this repo, builds with `npm run build` and deploys with `npx wrangler deploy` on every push to `master`. Other branches get preview URLs on workers.dev. alexbiba.com is attached to the `alexanderbiba-github-io` Worker as a custom domain in the Cloudflare dashboard, and www.alexbiba.com redirects to it with a Cloudflare redirect rule. Publishing content means committing to `master`. `public/_redirects` sends the old `/projects/` URLs to `/works/`.
+Workers Builds is connected to this repo, builds with `npm run build` and deploys with `npx wrangler deploy` on every push to `master`. Other branches get preview URLs on workers.dev. alexbiba.com is attached to the `alexanderbiba-github-io` Worker as a custom domain in the Cloudflare dashboard, and www.alexbiba.com redirects to it with a Cloudflare redirect rule. Publishing content means committing to `master`. `public/_redirects` sends the old `/projects/` URLs to `/works/`, and the URL of a removed entry to the `/works/` list.
 
 ## Edit content
 
@@ -25,15 +25,15 @@ Workers Builds is connected to this repo, builds with `npm run build` and deploy
   `chess` (Chess.com profile) and `youtube3dPrinting` (3D printing YouTube channel) become cards in the Social pack. Both accept full URLs; no code changes are needed when a username changes.
 - `content/blog.json`: blog titles, slugs, dates, and cover images.
 - `content/blog/<slug>.md`: each article’s Markdown body.
-- `content/works.json`: titles, slugs, dates, live site links, and screenshots for the “Things I’ve built” section at `/works/`.
+- `content/works.json`: titles, slugs, dates, live site links, and screenshots for the “Things I’ve built” section at `/works/`. They're shown in the order they're listed here, so the first one leads the section, the homepage and the Built pack.
 - `content/works/<slug>.md`: each entry’s Markdown body.
 - `public/content/`: local article images and site screenshots. Reference them as `/content/filename.png`.
 - `src/cards/build.ts`: turns posts, works and `site.json` into the cards at `/play/`. The short lines on the Social cards live here too.
 - `content/card-art.json`: a picture made for a card, by the card's id (`blog-<slug>`, `works-<slug>`, `social-github` and so on), stored in `public/content/cards/`. It fills the card's window. A card that isn't listed shows its screenshot or portrait, or else its pack's creature.
 
-To add a post or something you built, add its Markdown file and matching index entry. Keep existing slugs to preserve incoming links. Entries are displayed newest first.
+To add a post or something you built, add its Markdown file and matching index entry. Keep existing slugs to preserve incoming links. Posts are displayed newest first, and things you built in the order of `content/works.json`.
 
-The repository contains all the published articles, four entries under “Things I’ve built”, profile settings, and their images. Both the main site and the card packs read these local files; no external CMS or credentials are needed.
+The repository contains all the published articles, three entries under “Things I’ve built”, profile settings, and their images. Both the main site and the card packs read these local files; no external CMS or credentials are needed.
 
 ## Analytics
 

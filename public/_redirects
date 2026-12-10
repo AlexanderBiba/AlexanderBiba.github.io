@@ -1,3 +1,9 @@
+# An entry that was removed goes to the list. This has to come before the /projects/ rules, the first match wins.
+/works/bark-and-build-website /works/ 301
+/works/bark-and-build-website/ /works/ 301
+/projects/bark-and-build-website /works/ 301
+/projects/bark-and-build-website/ /works/ 301
+
 # The section moved from /projects/ to /works/. Cloudflare reads this file from out/.
 /projects /works/ 301
 /projects/ /works/ 301

@@ -14,12 +14,12 @@ test('there is a blog, works and social pack, in that order', () => {
   assert.deepEqual(packs.map(pack => pack.id), ['blog', 'works', 'social'])
 })
 
-test('every post and every work gets exactly one card, newest first', () => {
+test('every post and every work gets exactly one card, posts newest first and works in the order of works.json', () => {
   const blog = packs.find(pack => pack.id === 'blog'), built = packs.find(pack => pack.id === 'works')
   assert.equal(blog.cards.length, posts.length)
   assert.equal(built.cards.length, works.length)
   assert.deepEqual(blog.cards.map(card => card.links[0].href), [...posts].sort((a, b) => b.date.localeCompare(a.date)).map(post => `/blog/${post.slug}/`))
-  for (const work of works) assert.ok(built.cards.some(card => card.links.some(link => link.href === `/works/${work.slug}/`)))
+  assert.deepEqual(built.cards.map(card => card.links.at(-1).href), works.map(work => `/works/${work.slug}/`))
 })
 
 test('the social pack links every profile in site.json', () => {
